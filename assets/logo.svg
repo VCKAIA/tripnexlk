@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img" aria-labelledby="title">
+  <title id="title">Tripnex Tours and Holidays</title>
+  <g fill="#1e72c4">
+    <path d="M111 73c-22-5-31 8-34 21 10-7 21-8 33-4-1 10-1 20 1 29 10-18 13-34 0-46Z"/>
+    <path d="M111 75c-2-25 9-39 30-43-11 12-13 27-13 43 10-13 23-18 38-13-18 1-28 9-34 23-8-3-14-6-21-10Z"/>
+    <path d="M111 72c-11-17-31-20-45-9 17-2 29 4 39 16-10 1-18 5-25 12 15-5 26-3 36 4 3-8 1-16-5-23Z"/>
+    <path d="M103 77c-1 22-7 43-10 63 9-18 16-39 20-62Z"/>
+  </g>
+  <g fill="none" stroke="#1e72c4" stroke-width="5" stroke-linecap="round">
+    <path d="M88 111c18-9 31 7 49-2 17-9 35 6 52-3"/>
+    <path d="M74 126c21-8 42 8 63-2 23-11 43 9 67-3 15-7 30 3 46-2"/>
+    <path d="M91 139c19-6 37 5 55-2 20-8 39 7 59 0 16-6 32 1 48-3"/>
+  </g>
+  <circle cx="133" cy="104" r="22" fill="#fff"/>
+  <path d="M111 108c12-16 28-21 44-13 7 4 12 10 16 18-12-12-27-16-60-5Z" fill="#7bd0ea"/>
+  <text x="180" y="153" text-anchor="middle" font-family="Georgia,serif" font-size="58" font-weight="700" fill="#123f78">Tripnex</text>
+  <text x="180" y="174" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" letter-spacing="7" fill="#1e72c4">TOURS &amp; HOLIDAYS</text>
+</svg>
