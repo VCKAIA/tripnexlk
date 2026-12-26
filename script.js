@@ -41,5 +41,62 @@ document.querySelector('.contact-form')?.addEventListener('submit', event => {
 
 document.querySelector('.trip-finder')?.addEventListener('submit', event => {
   event.preventDefault();
-  window.location.href = 'tours.html';
+  const params = new URLSearchParams({
+    destination: document.querySelector('#destination')?.value || '',
+    duration: document.querySelector('#duration')?.value || '',
+    style: document.querySelector('#style')?.value || '',
+    month: document.querySelector('#month')?.value || ''
+  });
+  window.location.href = `tours.html?${params.toString()}`;
+});
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.section, .journey-card, .tour-card, .blog-card, .gallery-item, .value-card, .post-card').forEach((item, index) => {
+  item.classList.add('reveal');
+  item.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
+  revealObserver.observe(item);
+});
+
+function startSlides(container, interval = 4200) {
+  const slides = [...container.querySelectorAll('img')];
+  if (slides.length < 2) return;
+  let current = 0;
+  slides[0].classList.add('active');
+  const dots = [
+    ...container.querySelectorAll('.tour-dots i, .gallery-dots i'),
+    ...(container.parentElement?.querySelectorAll('.tour-dots i, .gallery-dots i') || [])
+  ];
+  window.setInterval(() => {
+    slides[current].classList.remove('active');
+    dots[current]?.classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+    dots[current]?.classList.add('active');
+  }, interval);
+}
+
+document.querySelectorAll('.tour-slides').forEach((slides, index) => startSlides(slides, 3800 + index * 300));
+document.querySelectorAll('.blog-slides').forEach((slides, index) => startSlides(slides, 5000 + index * 250));
+
+const galleryShow = document.querySelector('.gallery-slideshow');
+if (galleryShow) startSlides(galleryShow, 5500);
+
+const tripQuery = new URLSearchParams(window.location.search);
+const tourName = tripQuery.get('tour');
+if (tourName) {
+  const interests = document.querySelector('#interests');
+  if (interests) interests.value = `I am interested in the "${tourName}" package.`;
+}
+
+document.querySelectorAll('a[href^="https://wa.me"]').forEach(link => {
+  link.setAttribute('target', '_blank');
+  link.setAttribute('rel', 'noopener');
 });
