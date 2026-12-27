@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a Sri Lanka trip around your dates, pace and interests with Tripnex.">
+  <title>Plan Your Trip | Tripnex</title>
+  <link rel="stylesheet" href="styles.css?v=planner-20261228">
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>Curated journeys across Sri Lanka</span><div class="topbar-links"><span>+94 77 123 4567</span><span>hello@tripnex.lk</span></div></div></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html"><img class="brand-mark" src="assets/tripnex-logo.jpeg" alt="Tripnex Tours and Holidays"><span class="brand-copy"><strong>Tripnex</strong><span>Tours &amp; Holidays</span></span></a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="site-nav"><a href="index.html">Home</a><a href="destinations.html">Destinations</a><a href="tours.html">Tour Packages</a><a href="hotels.html">Hotels</a><a href="gallery.html">Gallery</a><a href="blog.html">Journal</a><a href="reviews.html">Reviews</a><a href="contact.html">Contact Us</a><a class="btn nav-cta active" href="plan.html" aria-current="page">Plan a Trip</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero planner-hero" style="--hero-image:url('assets/stock/stock-03.jpeg')">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><strong>Plan a Trip</strong></div>
+        <span class="eyebrow">Your island, your pace</span>
+        <h1>Build a trip that feels like yours.</h1>
+        <p>Tell us what you love. Get a flexible route to start from—then send it to Tripnex to shape together.</p>
+      </div>
+    </section>
+
+    <section class="section planner-section">
+      <div class="container planner-shell">
+        <div class="planner-intro">
+          <span class="eyebrow">Trip builder</span>
+          <h2>A few choices.<br>A better starting point.</h2>
+          <p>Your selections create a suggested itinerary, not a booking or price quote. Share it with us when you’re ready to plan the details.</p>
+          <div class="planner-trust"><span>✦ Flexible route</span><span>✦ No booking required</span></div>
+        </div>
+
+        <div class="planner-card">
+          <div class="planner-progress">
+            <div class="planner-step-marker active" data-marker="1"><span>01</span><strong>Your trip</strong></div>
+            <div class="planner-progress-line"><i></i></div>
+            <div class="planner-step-marker" data-marker="2"><span>02</span><strong>Your style</strong></div>
+          </div>
+
+          <form id="planner-form">
+            <section class="planner-step-panel" data-panel="1">
+              <span class="eyebrow">First, the essentials</span>
+              <h2>What are you picturing?</h2>
+              <div class="planner-fields">
+                <div class="planner-field">
+                  <label id="destination-label">Where would you like to go?</label>
+                  <div class="custom-select" data-select="destination" data-value="anywhere">
+                    <button class="custom-select-trigger" type="button" aria-haspopup="listbox" aria-controls="destination-options" aria-expanded="false" aria-labelledby="destination-label destination-value"><span id="destination-value">A little bit of everything</span><span class="select-chevron" aria-hidden="true"></span></button>
+                    <div class="custom-select-menu" id="destination-options" role="listbox" aria-labelledby="destination-label">
+                      <button type="button" role="option" aria-selected="true" data-value="anywhere">A little bit of everything</button>
+                      <button type="button" role="option" aria-selected="false" data-value="culture">Cultural Triangle</button>
+                      <button type="button" role="option" aria-selected="false" data-value="highlands">Hill Country &amp; Ella</button>
+                      <button type="button" role="option" aria-selected="false" data-value="wildlife">Wildlife &amp; Nature</button>
+                      <button type="button" role="option" aria-selected="false" data-value="coast">South Coast</button>
+                      <button type="button" role="option" aria-selected="false" data-value="colombo">Colombo &amp; the West</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="planner-field">
+                  <label id="duration-label">How long have you got?</label>
+                  <div class="custom-select" data-select="duration" data-value="9">
+                    <button class="custom-select-trigger" type="button" aria-haspopup="listbox" aria-controls="duration-options" aria-expanded="false" aria-labelledby="duration-label duration-value"><span id="duration-value">8–10 days</span><span class="select-chevron" aria-hidden="true"></span></button>
+                    <div class="custom-select-menu" id="duration-options" role="listbox" aria-labelledby="duration-label">
+                      <button type="button" role="option" aria-selected="false" data-value="6">5–7 days</button>
+                      <button type="button" role="option" aria-selected="true" data-value="9">8–10 days</button>
+                      <button type="button" role="option" aria-selected="false" data-value="13">11–14 days</button>
+                      <button type="button" role="option" aria-selected="false" data-value="16">15+ days</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="planner-field">
+                  <label for="planner-date">When are you thinking?</label>
+                  <input id="planner-date" name="departure" type="date">
+                  <small>Dates are optional—we can plan around flexible timing.</small>
+                </div>
+                <div class="planner-field">
+                  <span class="planner-label">Who’s coming?</span>
+                  <div class="traveler-stepper" aria-label="Number of travelers">
+                    <button type="button" data-travelers="-1" aria-label="Remove one traveler">−</button>
+                    <output id="traveler-count" aria-live="polite">2</output>
+                    <span>travelers</span>
+                    <button type="button" data-travelers="1" aria-label="Add one traveler">+</button>
+                  </div>
+                </div>
+              </div>
+              <p class="planner-error" id="planner-step-one-error" role="alert"></p>
+              <div class="planner-actions"><span>About 1 minute</span><button class="btn btn-primary" type="button" data-next-step>Choose your style <span class="arrow">→</span></button></div>
+            </section>
+
+            <section class="planner-step-panel" data-panel="2" hidden>
+              <span class="eyebrow">Make it yours</span>
+              <h2>What do you want to feel?</h2>
+              <fieldset class="interest-picker">
+                <legend>Pick any that sound good</legend>
+                <label class="interest-option"><input type="checkbox" name="interest" value="Culture & heritage"><span class="interest-icon">◈</span><strong>Culture &amp; heritage</strong></label>
+                <label class="interest-option"><input type="checkbox" name="interest" value="Wildlife"><span class="interest-icon">♧</span><strong>Wildlife</strong></label>
+                <label class="interest-option"><input type="checkbox" name="interest" value="Beaches"><span class="interest-icon">≈</span><strong>Beaches</strong></label>
+                <label class="interest-option"><input type="checkbox" name="interest" value="Scenic trains"><span class="interest-icon">↗</span><strong>Scenic trains</strong></label>
+                <label class="interest-option"><input type="checkbox" name="interest" value="Food & local life"><span class="interest-icon">✳</span><strong>Food &amp; local life</strong></label>
+                <label class="interest-option"><input type="checkbox" name="interest" value="Hiking & nature"><span class="interest-icon">⌁</span><strong>Hiking &amp; nature</strong></label>
+              </fieldset>
+              <fieldset class="pace-picker">
+                <legend>Choose your pace</legend>
+                <label><input type="radio" name="pace" value="relaxed"><span><strong>Slow &amp; easy</strong><small>Time to linger</small></span></label>
+                <label><input type="radio" name="pace" value="balanced" checked><span><strong>A bit of both</strong><small>Easy, with variety</small></span></label>
+                <label><input type="radio" name="pace" value="active"><span><strong>See it all</strong><small>Full days out</small></span></label>
+              </fieldset>
+              <div class="planner-field planner-budget">
+                <label id="budget-label">Approximate budget per person</label>
+                <div class="custom-select" data-select="budget" data-value="flexible">
+                  <button class="custom-select-trigger" type="button" aria-haspopup="listbox" aria-controls="budget-options" aria-expanded="false" aria-labelledby="budget-label budget-value"><span id="budget-value">I’m flexible / not sure yet</span><span class="select-chevron" aria-hidden="true"></span></button>
+                  <div class="custom-select-menu" id="budget-options" role="listbox" aria-labelledby="budget-label">
+                    <button type="button" role="option" aria-selected="true" data-value="flexible">I’m flexible / not sure yet</button>
+                    <button type="button" role="option" aria-selected="false" data-value="comfortable">Comfortable stays</button>
+                    <button type="button" role="option" aria-selected="false" data-value="premium">Premium stays</button>
+                    <button type="button" role="option" aria-selected="false" data-value="luxury">A special occasion</button>
+                  </div>
+                </div>
+              </div>
+              <p class="planner-error" id="planner-step-two-error" role="alert"></p>
+              <div class="planner-actions"><button class="planner-back" type="button" data-previous-step>← Back</button><button class="btn btn-primary" type="submit">Build my route <span class="arrow">→</span></button></div>
+            </section>
+          </form>
+        </div>
+      </div>
+
+      <div class="container itinerary-results" id="itinerary-results" aria-live="polite" hidden>
+        <div class="itinerary-heading"><div><span class="eyebrow">Your first-draft itinerary</span><h2 id="itinerary-title"></h2><p id="itinerary-summary"></p></div><button class="planner-back" id="edit-plan" type="button">← Edit trip details</button></div>
+        <div class="itinerary-route" id="itinerary-route"></div>
+        <div class="itinerary-footer"><p>This is a flexible starting route, not a confirmed booking or price quote. Tripnex can refine the stops, timing and availability with you.</p><a class="btn btn-primary" id="send-plan" href="contact.html">Send this plan to Tripnex <span class="arrow">→</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><img src="assets/tripnex-logo.jpeg" alt="Tripnex Tours and Holidays"><p>Thoughtful Sri Lanka journeys, shaped around your pace and curiosities.</p></div><div class="footer-col"><h3>Explore</h3><a href="tours.html">Tour packages</a><a href="destinations.html">Destinations</a><a href="gallery.html">Gallery</a></div><div class="footer-col"><h3>Company</h3><a href="about.html">About us</a><a href="reviews.html">Reviews</a><a href="contact.html">Contact</a></div><div class="footer-col"><h3>Plan</h3><a href="plan.html">Build your trip</a><a href="contact.html">Contact Tripnex</a></div></div><div class="container footer-bottom"><span>© 2026 Tripnex Tours &amp; Holidays</span><span>Explore Sri Lanka</span></div></footer>
+  <script src="script.js?v=planner-20261228"></script>
+</body>
+</html>
