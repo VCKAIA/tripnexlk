@@ -385,7 +385,6 @@ button, input, textarea { font: inherit; }
   animation: finderRise .7s .16s both cubic-bezier(.2,.75,.25,1);
 }
 .finder-prompt { display: flex; align-items: center; gap: 16px; }
-.finder-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; background: var(--sky); color: var(--blue); }
 .finder-prompt strong, .finder-prompt span { display: block; }
 .finder-prompt strong { font-family: var(--serif); font-size: 21px; }
 .finder-prompt div span { margin-top: 2px; color: var(--muted); font-size: 13px; }
