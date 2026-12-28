@@ -397,6 +397,11 @@ if (tourName) {
   const interests = document.querySelector('#interests');
   if (interests) interests.value = `I am interested in the "${tourName}" package.`;
 }
+const placeName = tripQuery.get('place');
+if (placeName) {
+  const interests = document.querySelector('#interests');
+  if (interests && !interests.value) interests.value = `I am interested in visiting ${placeName} in Sri Lanka.`;
+}
 
 document.querySelectorAll('a[href^="https://wa.me"]').forEach(link => {
   link.setAttribute('target', '_blank');
