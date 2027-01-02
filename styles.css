@@ -283,6 +283,7 @@ button, input, textarea { font: inherit; }
 .stay-info-note { max-width: 720px; margin: -18px 0 28px; color: var(--muted); }
 .stay-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .stay-card { display: flex; flex-direction: column; min-height: 250px; padding: 26px; border: 1px solid var(--line); background: #fff; transition: transform .25s ease, box-shadow .25s ease; }
+.goatfell-stay-card { background: linear-gradient(rgba(255,255,255,.58), rgba(255,255,255,.58)), url("assets/goatfell-background.png") center / cover no-repeat; }
 .stay-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(16,38,61,.09); }
 .stay-location { color: var(--blue); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .stay-card h3 { margin: 12px 0 8px; font-family: var(--serif); font-size: 25px; line-height: 1.2; }
