@@ -2,6 +2,47 @@ const header = document.querySelector('.site-header');
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.site-nav');
 
+function createFooterSocials() {
+  const socials = document.createElement('div');
+  socials.className = 'footer-socials';
+
+  [
+    { name: 'Instagram', id: 'instagram', href: null },
+    { name: 'Facebook', id: 'facebook', href: null },
+    { name: 'WhatsApp', id: 'whatsapp', href: 'https://wa.me/94771234567' }
+  ].forEach(({ name, id, href }) => {
+    const item = document.createElement(href ? 'a' : 'span');
+    item.className = href ? 'footer-social-link' : 'footer-social-placeholder';
+    item.setAttribute('aria-label', href ? name : `${name} account link not set`);
+    item.title = href ? name : `${name} account link not set`;
+    if (href) {
+      item.href = href;
+      item.target = '_blank';
+      item.rel = 'noopener noreferrer';
+    }
+    item.innerHTML = `<svg aria-hidden="true" focusable="false"><use href="assets/social-icons.svg#${id}"></use></svg>`;
+    socials.append(item);
+  });
+
+  return socials;
+}
+
+const footerMain = document.querySelector('.footer-main');
+const followColumn = [...document.querySelectorAll('.footer-col')]
+  .find(column => column.querySelector('h3')?.textContent.trim().toLowerCase() === 'follow');
+
+if (followColumn) {
+  const heading = followColumn.querySelector('h3');
+  followColumn.replaceChildren(heading, createFooterSocials());
+} else if (footerMain) {
+  const column = document.createElement('div');
+  column.className = 'footer-col';
+  const heading = document.createElement('h3');
+  heading.textContent = 'Follow';
+  column.append(heading, createFooterSocials());
+  footerMain.append(column);
+}
+
 if (nav && !nav.querySelector('a[href="plan.html"]')) {
   const plannerLink = document.createElement('a');
   plannerLink.className = 'btn nav-cta';
