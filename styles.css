@@ -273,6 +273,7 @@ button, input, textarea { font: inherit; }
 .activity-item h3 { margin: 24px 0 8px; font-family: var(--serif); font-size: 21px; }
 .activity-item p { margin: 0; color: var(--muted); font-size: 13px; }
 
+.stay-section { background: linear-gradient(rgba(255,255,255,.62), rgba(255,255,255,.62)), url("assets/stay-background.png") center 55% / cover no-repeat; }
 .stay-info-note { max-width: 720px; margin: -18px 0 28px; color: var(--muted); }
 .stay-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .stay-card { display: flex; flex-direction: column; min-height: 250px; padding: 26px; border: 1px solid var(--line); background: #fff; transition: transform .25s ease, box-shadow .25s ease; }
